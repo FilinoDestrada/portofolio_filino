@@ -125,7 +125,7 @@ export function PortfolioApp() {
   };
 
   return (
-    <div className="relative min-h-screen w-full text-slate-100">
+    <div className="relative min-h-screen w-full text-zinc-100">
       <AtmosphericBackground isSectionActive={activeSection !== "menu"} />
 
       <AnimatePresence mode="wait">

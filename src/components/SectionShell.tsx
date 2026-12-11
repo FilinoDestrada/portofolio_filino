@@ -28,34 +28,34 @@ export function SectionShell({
   return (
     <motion.div
       key={sectionId}
-      initial={{ opacity: 0, y: 10 }}
+      initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -8, transition: { duration: 0.2 } }}
-      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className="min-h-screen w-full max-w-6xl mx-auto px-5 sm:px-10 lg:px-14 py-6 sm:py-8 flex flex-col justify-between gap-8"
+      exit={{ opacity: 0, y: -6, transition: { duration: 0.18 } }}
+      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      className="min-h-screen w-full max-w-6xl mx-auto px-6 sm:px-10 lg:px-14 py-7 sm:py-9 flex flex-col justify-between gap-8"
     >
-      {/* Top Bar with Back to Main Menu + Quick Section Switcher */}
-      <header className="flex flex-col gap-4 border-b border-slate-400/15 pb-4">
+      {/* Top Bar: Back to Main Menu + Brutalist Section Switcher */}
+      <header className="flex flex-col gap-4 border-b border-zinc-700/80 pb-4">
         <div className="flex items-center justify-between gap-4">
           <button
             type="button"
             onClick={onBackToMenu}
-            className="inline-flex items-center gap-2.5 px-3 py-1.5 border border-slate-400/20 bg-slate-900/60 hover:bg-slate-800/80 hover:border-blue-400/40 text-xs font-mono tracking-[0.16em] text-slate-200 hover:text-white uppercase transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2.5 px-3.5 py-2 border border-zinc-600 bg-zinc-950/90 hover:bg-zinc-100 hover:text-zinc-950 hover:border-zinc-100 text-xs font-mono tracking-[0.16em] text-zinc-100 uppercase transition-colors cursor-pointer group"
           >
-            <ArrowLeft className="w-3.5 h-3.5 text-blue-300" />
+            <ArrowLeft className="w-3.5 h-3.5 text-red-500 group-hover:text-red-600" />
             <span>Back to Main Menu</span>
-            <span className="hidden sm:inline text-slate-500 ml-1">[ESC]</span>
+            <span className="hidden sm:inline opacity-60 ml-1">[ESC]</span>
           </button>
 
-          <span className="font-mono text-[11px] tracking-[0.2em] text-slate-400 uppercase hidden sm:inline">
+          <span className="font-mono text-[11px] tracking-[0.2em] text-zinc-400 uppercase hidden sm:inline">
             {activeItem?.index} {"//"} {activeItem?.label}
           </span>
         </div>
 
-        {/* Minimalist Horizontal Section Tabs for effortless exploration */}
+        {/* Brutalist Section Tabs */}
         <nav
           aria-label="Section Navigation"
-          className="flex items-center gap-1.5 overflow-x-auto pb-1"
+          className="flex items-center gap-1 overflow-x-auto pb-1"
         >
           {MENU_ITEMS.map((item) => {
             const isActive = item.id === sectionId;
@@ -66,8 +66,8 @@ export function SectionShell({
                 onClick={() => onNavigate(item.id)}
                 className={`shrink-0 px-3 py-1.5 font-mono text-[11px] tracking-[0.14em] uppercase transition-colors cursor-pointer border ${
                   isActive
-                    ? "border-blue-400/50 bg-blue-500/10 text-blue-200"
-                    : "border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-900/50"
+                    ? "border-zinc-100 bg-zinc-100 text-zinc-950 font-semibold"
+                    : "border-zinc-800 bg-zinc-950/70 text-zinc-400 hover:text-zinc-100 hover:border-zinc-600"
                 }`}
               >
                 {item.index} {item.id === "about" ? "ABOUT" : item.label}
@@ -79,12 +79,15 @@ export function SectionShell({
 
       {/* Section Content */}
       <main className="flex-1 py-2">
-        <div className="mb-8">
-          <p className="font-mono text-xs tracking-[0.24em] text-blue-300 uppercase">
-            {subtitle}
-          </p>
+        <div className="mb-8 pb-5 border-b-2 border-zinc-800">
+          <div className="flex items-center gap-2.5 mb-2">
+            <span className="h-2 w-2 bg-red-600" />
+            <p className="font-mono text-xs tracking-[0.22em] text-zinc-400 uppercase">
+              {subtitle}
+            </p>
+          </div>
           <h1
-            className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[0.04em] text-white uppercase"
+            className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.02em] text-white uppercase leading-none"
             style={{ fontFamily: "var(--font-display)" }}
           >
             {title}
@@ -95,7 +98,7 @@ export function SectionShell({
       </main>
 
       {/* Minimal Footer */}
-      <footer className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-t border-slate-400/15 pt-4 font-mono text-[11px] tracking-[0.18em] text-slate-500 uppercase">
+      <footer className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-t border-zinc-700/80 pt-4 font-mono text-[11px] tracking-[0.18em] text-zinc-500 uppercase">
         <span>{PLAYER_PROFILE.fullName}</span>
         <span>{PLAYER_PROFILE.version}</span>
       </footer>

@@ -1,125 +1,73 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#05080f"/>
-      <stop offset="45%" stop-color="#0a1220"/>
-      <stop offset="78%" stop-color="#111e33"/>
-      <stop offset="100%" stop-color="#070b13"/>
+    <linearGradient id="concreteBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070709"/>
+      <stop offset="55%" stop-color="#111115"/>
+      <stop offset="100%" stop-color="#08080a"/>
     </linearGradient>
-    <radialGradient id="horizonGlow" cx="68%" cy="64%" r="48%">
-      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.22"/>
-      <stop offset="45%" stop-color="#3b82f6" stop-opacity="0.08"/>
-      <stop offset="100%" stop-color="#05080f" stop-opacity="0"/>
+    <radialGradient id="crimsonThreshold" cx="72%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#dc2626" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#991b1b" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="moonGlow" cx="78%" cy="24%" r="22%">
-      <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.14"/>
-      <stop offset="40%" stop-color="#93c5fd" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="#05080f" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="mist" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#0c1526" stop-opacity="0"/>
-      <stop offset="55%" stop-color="#132238" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#05080f" stop-opacity="0.92"/>
+    <linearGradient id="lightShaft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f4f4f5" stop-opacity="0.12"/>
+      <stop offset="65%" stop-color="#f4f4f5" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="water" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#0b1526"/>
-      <stop offset="100%" stop-color="#04060b"/>
+    <linearGradient id="pillarShade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="70%" stop-color="#101013"/>
+      <stop offset="100%" stop-color="#09090b"/>
     </linearGradient>
-    <filter id="softBlur" x="-10%" y="-10%" width="120%" height="120%">
-      <feGaussianBlur stdDeviation="18"/>
+    <filter id="concreteGrain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.045"/>
+      </feComponentTransfer>
     </filter>
   </defs>
 
-  <!-- Base Sky -->
-  <rect width="1920" height="1080" fill="url(#sky)"/>
-  <rect width="1920" height="1080" fill="url(#horizonGlow)"/>
-  <rect width="1920" height="1080" fill="url(#moonGlow)"/>
+  <!-- Base Dark Concrete Space -->
+  <rect width="1920" height="1080" fill="url(#concreteBg)"/>
+  <rect width="1920" height="1080" fill="url(#crimsonThreshold)"/>
 
-  <!-- Subtle distant stars -->
-  <g fill="#cbd5e1" opacity="0.35">
-    <circle cx="420" cy="140" r="1.1"/>
-    <circle cx="680" cy="95" r="0.9"/>
-    <circle cx="910" cy="180" r="1.2"/>
-    <circle cx="1140" cy="110" r="0.8"/>
-    <circle cx="1320" cy="210" r="1"/>
-    <circle cx="1580" cy="130" r="1.1"/>
-    <circle cx="1740" cy="190" r="0.8"/>
-    <circle cx="1460" cy="80" r="0.9"/>
-    <circle cx="820" cy="260" r="0.7"/>
+  <!-- Architectural Perspective Grid Lines -->
+  <g stroke="#27272a" stroke-width="1" opacity="0.55">
+    <line x1="0" y1="140" x2="1920" y2="140"/>
+    <line x1="0" y1="860" x2="1920" y2="860"/>
+    <line x1="960" y1="0" x2="960" y2="1080"/>
+    <line x1="1380" y1="0" x2="1380" y2="1080"/>
   </g>
 
-  <!-- Distant Mountain / Megastructure Ridge -->
-  <path d="M0 690 L240 660 L460 675 L740 630 L980 655 L1240 615 L1540 645 L1780 620 L1920 640 L1920 760 L0 760 Z" fill="#0b1322" opacity="0.7"/>
+  <!-- Overhead Brutalist Light Shafts -->
+  <polygon points="1080,0 1320,0 1440,1080 960,1080" fill="url(#lightShaft)"/>
+  <polygon points="1480,0 1640,0 1710,1080 1420,1080" fill="url(#lightShaft)" opacity="0.7"/>
 
-  <!-- Far City Skyline (Atmospheric Haze) -->
-  <g fill="#0d172a" opacity="0.85">
-    <rect x="640" y="540" width="44" height="200"/>
-    <rect x="700" y="505" width="38" height="235"/>
-    <rect x="760" y="560" width="52" height="180"/>
-    <rect x="850" y="470" width="46" height="270"/>
-    <rect x="910" y="520" width="60" height="220"/>
-    <rect x="995" y="450" width="54" height="290"/>
-    <rect x="1070" y="495" width="42" height="245"/>
-    <rect x="1135" y="410" width="68" height="330"/>
-    <polygon points="1169,365 1173,410 1165,410" fill="#1e3a5f"/>
-    <rect x="1225" y="465" width="50" height="275"/>
-    <rect x="1295" y="385" width="76" height="355"/>
-    <rect x="1390" y="440" width="58" height="300"/>
-    <rect x="1470" y="485" width="46" height="255"/>
-    <rect x="1535" y="430" width="62" height="310"/>
-    <rect x="1620" y="510" width="50" height="230"/>
-    <rect x="1690" y="545" width="42" height="195"/>
+  <!-- Distant Monolithic Threshold Portal -->
+  <rect x="1160" y="210" width="380" height="650" fill="#09090b" stroke="#27272a" stroke-width="2"/>
+  <rect x="1240" y="280" width="220" height="580" fill="#12090b"/>
+  <!-- Stark Crimson Architectural Core Slit -->
+  <rect x="1344" y="340" width="12" height="440" fill="#dc2626" opacity="0.55"/>
+
+  <!-- Cantilevered Concrete Overhangs & Brutalist Columns (Right-weighted for left menu legibility) -->
+  <rect x="780" y="0" width="1920" height="150" fill="#0c0c0f" stroke="#27272a" stroke-width="1.5"/>
+  <rect x="860" y="150" width="95" height="930" fill="url(#pillarShade)" stroke="#27272a" stroke-width="1"/>
+  <rect x="1030" y="150" width="62" height="930" fill="url(#pillarShade)" stroke="#27272a" stroke-width="1"/>
+  <rect x="1580" y="150" width="110" height="930" fill="url(#pillarShade)" stroke="#27272a" stroke-width="1"/>
+  <rect x="1760" y="0" width="160" height="1080" fill="#08080a" stroke="#27272a" stroke-width="1"/>
+
+  <!-- Brutalist Floor Plane -->
+  <polygon points="0,860 1920,860 1920,1080 0,1080" fill="#09090b"/>
+  <line x1="0" y1="860" x2="1920" y2="860" stroke="#3f3f46" stroke-width="1.5"/>
+
+  <!-- Architectural Crosshair / Registration Marks -->
+  <g stroke="#52525b" stroke-width="1" opacity="0.65">
+    <path d="M1340 190 H1360 M1350 180 V200"/>
+    <path d="M1010 860 H1030 M1020 850 V870"/>
   </g>
 
-  <!-- Midground Architectural Towers (Right-weighted for left menu legibility) -->
-  <g fill="#080e1a">
-    <rect x="880" y="565" width="56" height="195"/>
-    <rect x="960" y="530" width="70" height="230"/>
-    <rect x="1055" y="480" width="62" height="280"/>
-    <rect x="1145" y="440" width="84" height="320"/>
-    <rect x="1255" y="350" width="92" height="410"/>
-    <polygon points="1301,275 1304,350 1298,350" fill="#0f1b2e"/>
-    <rect x="1370" y="420" width="74" height="340"/>
-    <rect x="1468" y="470" width="68" height="290"/>
-    <rect x="1560" y="515" width="82" height="245"/>
-    <rect x="1670" y="555" width="64" height="205"/>
-  </g>
-
-  <!-- Minimalist Architectural Window Light Accents -->
-  <g fill="#93c5fd" opacity="0.28">
-    <rect x="1272" y="380" width="2" height="110"/>
-    <rect x="1325" y="395" width="2" height="90"/>
-    <rect x="1165" y="465" width="3" height="3"/>
-    <rect x="1175" y="465" width="3" height="3"/>
-    <rect x="1165" y="478" width="3" height="3"/>
-    <rect x="1392" y="448" width="2" height="70"/>
-    <rect x="1488" y="498" width="3" height="3"/>
-    <rect x="1498" y="498" width="3" height="3"/>
-    <rect x="1075" y="510" width="2" height="60"/>
-    <rect x="985" y="555" width="2" height="45"/>
-  </g>
-  <g fill="#e2e8f0" opacity="0.45">
-    <circle cx="1301" cy="276" r="2"/>
-    <circle cx="1169" cy="366" r="1.5"/>
-  </g>
-
-  <!-- Horizon Mist Layer -->
-  <rect x="0" y="560" width="1920" height="220" fill="url(#mist)" filter="url(#softBlur)"/>
-
-  <!-- Water / Reflective Foreground Plane -->
-  <rect x="0" y="740" width="1920" height="340" fill="url(#water)"/>
-  <line x1="0" y1="740" x2="1920" y2="740" stroke="#60a5fa" stroke-opacity="0.14" stroke-width="1"/>
-
-  <!-- Subtle Water Reflections -->
-  <g fill="#60a5fa" opacity="0.06">
-    <rect x="1265" y="756" width="70" height="4" rx="2"/>
-    <rect x="1278" y="772" width="46" height="3" rx="1.5"/>
-    <rect x="1285" y="790" width="32" height="2" rx="1"/>
-    <rect x="1155" y="762" width="54" height="3" rx="1.5"/>
-    <rect x="1380" y="765" width="44" height="3" rx="1.5"/>
-    <rect x="1065" y="770" width="38" height="2" rx="1"/>
-  </g>
-
-  <!-- Foreground Silhouette Overlook / Ledge -->
-  <path d="M0 910 L360 885 L620 930 L960 955 L1920 1010 L1920 1080 L0 1080 Z" fill="#04070d"/>
+  <!-- Subtle Concrete Grain Overlay -->
+  <rect width="1920" height="1080" filter="url(#concreteGrain)"/>
 </svg>

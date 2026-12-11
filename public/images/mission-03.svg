@@ -1,27 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
-  <defs>
-    <linearGradient id="m3bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#080d16"/>
-      <stop offset="100%" stop-color="#101a2b"/>
-    </linearGradient>
-  </defs>
-  <rect width="800" height="450" fill="url(#m3bg)"/>
-  <!-- Subtle circuit grid lines -->
-  <g stroke="#60a5fa" stroke-opacity="0.12" stroke-width="1.2" fill="none">
-    <path d="M120 225 H260 L290 195 H330"/>
-    <path d="M120 265 H230 L260 295 H330"/>
-    <path d="M680 225 H540 L510 195 H470"/>
-    <path d="M680 265 H570 L540 295 H470"/>
+  <rect width="800" height="450" fill="#0b0b0e"/>
+  <g stroke="#3f3f46" stroke-width="1.5" fill="none">
+    <path d="M90 225 H260 L295 190 H330"/>
+    <path d="M90 265 H230 L265 300 H330"/>
+    <path d="M710 225 H540 L505 190 H470"/>
+    <path d="M710 265 H570 L535 300 H470"/>
   </g>
-  <!-- RFID Reader Module -->
-  <rect x="315" y="135" width="170" height="180" rx="8" fill="#0b1526" stroke="#60a5fa" stroke-opacity="0.35" stroke-width="1.5"/>
-  <!-- Signal Waves -->
-  <path d="M372 210 A40 40 0 0 1 428 210" fill="none" stroke="#93c5fd" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
-  <path d="M356 196 A62 62 0 0 1 444 196" fill="none" stroke="#60a5fa" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round"/>
-  <path d="M342 182 A82 82 0 0 1 458 182" fill="none" stroke="#60a5fa" stroke-opacity="0.16" stroke-width="1.5" stroke-linecap="round"/>
-  <!-- RFID Card Silhouette -->
-  <rect x="355" y="226" width="90" height="58" rx="5" fill="#13233d" stroke="#93c5fd" stroke-opacity="0.4" stroke-width="1.2"/>
-  <rect x="368" y="242" width="18" height="14" rx="2" fill="#60a5fa" fill-opacity="0.35"/>
-  <rect x="394" y="245" width="38" height="4" rx="2" fill="#94a3b8" fill-opacity="0.3"/>
-  <rect x="394" y="255" width="26" height="4" rx="2" fill="#94a3b8" fill-opacity="0.2"/>
+  <rect x="315" y="130" width="170" height="190" fill="#121216" stroke="#52525b" stroke-width="1.5"/>
+  <rect x="315" y="130" width="170" height="6" fill="#dc2626"/>
+  <path d="M372 204 A40 40 0 0 1 428 204" fill="none" stroke="#dc2626" stroke-width="2"/>
+  <path d="M356 188 A62 62 0 0 1 444 188" fill="none" stroke="#f4f4f5" stroke-opacity="0.65" stroke-width="1.5"/>
+  <rect x="354" y="226" width="92" height="58" fill="#18181b" stroke="#f4f4f5" stroke-width="1.2"/>
+  <rect x="366" y="242" width="18" height="14" fill="#dc2626"/>
+  <rect x="394" y="244" width="38" height="4" fill="#71717a"/>
+  <rect x="394" y="254" width="28" height="4" fill="#52525b"/>
 </svg>

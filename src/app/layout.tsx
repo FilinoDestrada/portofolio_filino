@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Inter, Space_Grotesk } from "next/font/google";
+import { Archivo, IBM_Plex_Mono, Inter } from "next/font/google";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const archivo = Archivo({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["500", "600", "700", "800", "900"],
 });
 
 const inter = Inter({
@@ -13,24 +13,25 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
+const ibmPlexMono = IBM_Plex_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
   title: "Filino Mazza Destrada Hutagalung — Developer Portfolio",
   description:
-    "Frontend Developer & Informatics Engineering Student — Interactive video game main menu inspired portfolio.",
+    "Frontend Developer & Informatics Engineering Student — Control-inspired brutalist game main menu portfolio.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${geistMono.variable} dark h-full antialiased`}
+      className={`${archivo.variable} ${inter.variable} ${ibmPlexMono.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full bg-[#05080f] text-slate-100 font-sans selection:bg-blue-400/25 selection:text-white overflow-x-hidden">
+      <body className="min-h-full bg-[#09090b] text-zinc-100 font-sans selection:bg-red-600 selection:text-white overflow-x-hidden">
         {children}
       </body>
     </html>

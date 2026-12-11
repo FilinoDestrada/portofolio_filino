@@ -11,25 +11,25 @@
 }
 
 body {
-  background-color: #05080f;
-  color: #f1f5f9;
+  background-color: #09090b;
+  color: #f4f4f5;
 }
 
-/* Subtle, clean scrollbar for content screens */
+/* Sharp brutalist scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #05080f;
+  background: #09090b;
+  border-left: 1px solid #27272a;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.22);
-  border-radius: 3px;
+  background: #3f3f46;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(147, 197, 253, 0.4);
+  background: #dc2626;
 }
